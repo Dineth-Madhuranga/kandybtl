@@ -1,0 +1,146 @@
+import { useRef, useEffect } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import SectionHeading from '../components/ui/SectionHeading';
+import { SUSTAINABILITY } from '../data/siteContent';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const About = () => {
+  const sectionRef = useRef(null);
+  const contentRef = useRef(null);
+  const imageRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        contentRef.current,
+        { opacity: 0, x: -40 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 70%',
+            toggleActions: 'play none none reverse',
+          },
+        }
+      );
+
+      gsap.fromTo(
+        imageRef.current,
+        { opacity: 0, x: 40, scale: 0.95 },
+        {
+          opacity: 1,
+          x: 0,
+          scale: 1,
+          duration: 1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 70%',
+            toggleActions: 'play none none reverse',
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section ref={sectionRef} className="section-padding section-spacing">
+      <SectionHeading label="Who We Are" title="About KandyBTL" />
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        {/* Text content */}
+        <div ref={contentRef} className="opacity-0">
+          <div className="space-y-6">
+            <p className="text-lg text-chalk/90 leading-relaxed font-body">
+              For over a decade, KandyBTL has been the undisputed leader in outdoor advertising
+              across Sri Lanka's Central Province. What started as a small signage operation in
+              Kandy has evolved into a full-spectrum below-the-line advertising powerhouse.
+            </p>
+
+            <p className="text-base text-concrete leading-relaxed font-body">
+              Our network of 175+ premium advertising sites covers every major corridor, transit
+              hub, and commercial zone in the Kandy District — achieving a remarkable 95% population
+              reach. From towering roadside hoardings to smart bus shelters equipped with solar-powered
+              LED systems, we engineer visibility at every scale.
+            </p>
+
+            <p className="text-base text-concrete leading-relaxed font-body">
+              With 3,278+ completed BTL projects, our portfolio spans brand activations, guerrilla
+              marketing campaigns, sports sponsorships, and urban signage systems — all delivered
+              from our network of dedicated facilities: a production studio in Pallekele, an
+              activation house in Aniwatthe, and our fabrication workshop in Nillambe.
+            </p>
+          </div>
+
+          {/* Sustainability callout */}
+          <div className="mt-10 p-8 bg-asphalt border border-white/[0.06] hover-acid">
+            <div className="flex items-start gap-4">
+              <div className="w-12 h-12 bg-acid/10 flex items-center justify-center flex-shrink-0">
+                <span className="text-acid text-xl">🌿</span>
+              </div>
+              <div>
+                <h4 className="font-display font-semibold text-chalk text-lg mb-2">
+                  {SUSTAINABILITY.projects}+ Sustainability Projects
+                </h4>
+                <p className="text-sm text-concrete leading-relaxed font-body">
+                  {SUSTAINABILITY.description}
+                </p>
+                <div className="flex flex-wrap gap-3 mt-4">
+                  {SUSTAINABILITY.initiatives.map((initiative) => (
+                    <span
+                      key={initiative}
+                      className="text-xs px-3 py-1 border border-acid/20 text-acid/80 font-body"
+                    >
+                      {initiative}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Image / Visual */}
+        <div ref={imageRef} className="opacity-0 relative">
+          <div className="aspect-[4/5] bg-asphalt border border-white/[0.06] overflow-hidden relative">
+            {/* Placeholder visual — architectural pattern */}
+            <div className="absolute inset-0 bg-gradient-to-br from-acid/5 via-transparent to-acid/10" />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="text-center">
+                <div className="w-24 h-24 border border-acid/30 mx-auto mb-6 flex items-center justify-center">
+                  <div className="w-12 h-12 border border-acid/60 flex items-center justify-center">
+                    <div className="w-4 h-4 bg-acid" />
+                  </div>
+                </div>
+                <p className="text-meta uppercase tracking-[0.2em] text-concrete/60 font-body">
+                  Est. 2014
+                </p>
+                <p className="font-display font-bold text-4xl text-chalk mt-2">
+                  KANDY<span className="text-acid">BTL</span>
+                </p>
+                <p className="text-meta uppercase tracking-[0.15em] text-concrete/40 font-body mt-4">
+                  Driving Brand Visibility
+                </p>
+              </div>
+            </div>
+
+            {/* Corner accents */}
+            <div className="absolute top-0 left-0 w-8 h-[1px] bg-acid" />
+            <div className="absolute top-0 left-0 w-[1px] h-8 bg-acid" />
+            <div className="absolute bottom-0 right-0 w-8 h-[1px] bg-acid" />
+            <div className="absolute bottom-0 right-0 w-[1px] h-8 bg-acid" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default About;

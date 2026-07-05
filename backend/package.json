@@ -1,0 +1,17 @@
+{
+  "name": "kandybtl-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "KandyBTL backend API (future implementation)",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1",
+    "mongoose": "^8.9.2",
+    "dotenv": "^16.4.7",
+    "cors": "^2.8.5"
+  }
+}
