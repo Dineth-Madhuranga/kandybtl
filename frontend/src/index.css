@@ -22,8 +22,8 @@
   }
 
   ::selection {
-    background-color: #CCFF00;
-    color: #0A0A0C;
+    background-color: #193D99;
+    color: #F3F3F3;
   }
 
   /* Custom Scrollbar */
@@ -41,7 +41,7 @@
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #CCFF00;
+    background: #9DBCD6;
   }
 
   /* Smooth image rendering */
@@ -67,8 +67,8 @@
     @apply py-24 md:py-32 lg:py-40;
   }
 
-  .text-gradient-acid {
-    background: linear-gradient(135deg, #CCFF00 0%, #a8d600 100%);
+  .text-gradient-brand {
+    background: linear-gradient(135deg, #9DBCD6 0%, #6889BD 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -84,13 +84,13 @@
     border: 1px solid rgba(138, 138, 147, 0.15);
   }
 
-  .hover-acid {
+  .hover-brand {
     @apply transition-all duration-300;
   }
 
-  .hover-acid:hover {
-    border-color: #CCFF00;
-    box-shadow: 0 0 30px rgba(204, 255, 0, 0.08);
+  .hover-brand:hover {
+    border-color: #9DBCD6;
+    box-shadow: 0 0 30px rgba(157, 188, 214, 0.08);
   }
 
   /* Page transition overlay */
@@ -98,7 +98,7 @@
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: #CCFF00;
+    background: #193D99;
     transform-origin: bottom;
     pointer-events: none;
   }

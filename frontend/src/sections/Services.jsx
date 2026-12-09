@@ -6,7 +6,7 @@ const Services = () => {
   return (
     <section className="section-padding section-spacing relative">
       {/* Top accent line */}
-      <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-acid/30 to-transparent" />
+      <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-brand-light/30 to-transparent" />
 
       <SectionHeading
         label="What We Do"

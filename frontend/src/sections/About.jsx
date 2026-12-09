@@ -80,10 +80,10 @@ const About = () => {
           </div>
 
           {/* Sustainability callout */}
-          <div className="mt-10 p-8 bg-asphalt border border-white/[0.06] hover-acid">
+          <div className="mt-10 p-8 bg-asphalt border border-white/[0.06] hover-brand">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 bg-acid/10 flex items-center justify-center flex-shrink-0">
-                <span className="text-acid text-xl">🌿</span>
+              <div className="w-12 h-12 bg-brand-light/10 flex items-center justify-center flex-shrink-0">
+                <span className="text-brand-light text-xl">🌿</span>
               </div>
               <div>
                 <h4 className="font-display font-semibold text-chalk text-lg mb-2">
@@ -96,7 +96,7 @@ const About = () => {
                   {SUSTAINABILITY.initiatives.map((initiative) => (
                     <span
                       key={initiative}
-                      className="text-xs px-3 py-1 border border-acid/20 text-acid/80 font-body"
+                      className="text-xs px-3 py-1 border border-brand-light/20 text-brand-light/80 font-body"
                     >
                       {initiative}
                     </span>
@@ -111,19 +111,19 @@ const About = () => {
         <div ref={imageRef} className="opacity-0 relative">
           <div className="aspect-[4/5] bg-asphalt border border-white/[0.06] overflow-hidden relative">
             {/* Placeholder visual — architectural pattern */}
-            <div className="absolute inset-0 bg-gradient-to-br from-acid/5 via-transparent to-acid/10" />
+            <div className="absolute inset-0 bg-gradient-to-br from-brand-light/5 via-transparent to-brand-light/10" />
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="text-center">
-                <div className="w-24 h-24 border border-acid/30 mx-auto mb-6 flex items-center justify-center">
-                  <div className="w-12 h-12 border border-acid/60 flex items-center justify-center">
-                    <div className="w-4 h-4 bg-acid" />
+                <div className="w-24 h-24 border border-brand-light/30 mx-auto mb-6 flex items-center justify-center">
+                  <div className="w-12 h-12 border border-brand-light/60 flex items-center justify-center">
+                    <div className="w-4 h-4 bg-brand-light" />
                   </div>
                 </div>
                 <p className="text-meta uppercase tracking-[0.2em] text-concrete/60 font-body">
                   Est. 2014
                 </p>
                 <p className="font-display font-bold text-4xl text-chalk mt-2">
-                  KANDY<span className="text-acid">BTL</span>
+                  KANDY<span className="text-brand-light">BTL</span>
                 </p>
                 <p className="text-meta uppercase tracking-[0.15em] text-concrete/40 font-body mt-4">
                   Driving Brand Visibility
@@ -132,10 +132,10 @@ const About = () => {
             </div>
 
             {/* Corner accents */}
-            <div className="absolute top-0 left-0 w-8 h-[1px] bg-acid" />
-            <div className="absolute top-0 left-0 w-[1px] h-8 bg-acid" />
-            <div className="absolute bottom-0 right-0 w-8 h-[1px] bg-acid" />
-            <div className="absolute bottom-0 right-0 w-[1px] h-8 bg-acid" />
+            <div className="absolute top-0 left-0 w-8 h-[1px] bg-brand-light" />
+            <div className="absolute top-0 left-0 w-[1px] h-8 bg-brand-light" />
+            <div className="absolute bottom-0 right-0 w-8 h-[1px] bg-brand-light" />
+            <div className="absolute bottom-0 right-0 w-[1px] h-8 bg-brand-light" />
           </div>
         </div>
       </div>

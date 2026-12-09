@@ -27,8 +27,8 @@ const StructuralFrame = () => {
     groupRef.current.rotation.z = Math.sin(time * 0.08) * 0.03;
   });
 
-  const acidColor = new THREE.Color('#CCFF00');
-  const dimAcid = new THREE.Color('#667700');
+  const accentColor = new THREE.Color('#9DBCD6');
+  const dimAccent = new THREE.Color('#193D99');
 
   return (
     <group ref={groupRef} position={[0, 0, 0]}>
@@ -39,7 +39,7 @@ const StructuralFrame = () => {
         <Edges
           scale={1}
           threshold={15}
-          color={acidColor}
+          color={accentColor}
           lineWidth={1}
         />
       </mesh>
@@ -51,7 +51,7 @@ const StructuralFrame = () => {
         <Edges
           scale={1}
           threshold={15}
-          color={dimAcid}
+          color={dimAccent}
           lineWidth={0.5}
         />
       </mesh>
@@ -63,7 +63,7 @@ const StructuralFrame = () => {
         <Edges
           scale={1}
           threshold={15}
-          color={dimAcid}
+          color={dimAccent}
           lineWidth={0.5}
         />
       </mesh>
@@ -75,7 +75,7 @@ const StructuralFrame = () => {
         <Edges
           scale={1}
           threshold={15}
-          color={acidColor}
+          color={accentColor}
           lineWidth={0.8}
         />
       </mesh>

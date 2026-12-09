@@ -57,7 +57,7 @@ const StatCounter = ({ value, suffix = '', label, description }) => {
         >
           {displayValue.toLocaleString()}
         </span>
-        <span className="font-display font-bold text-display-md text-acid">
+        <span className="font-display font-bold text-display-md text-brand-light">
           {suffix}
         </span>
       </div>

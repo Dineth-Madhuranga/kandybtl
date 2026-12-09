@@ -42,20 +42,22 @@ function FlipCard({ src, index, target }) {
         >
           <img
             src={src}
-            alt={`project-${index}`}
+            alt={`Kandy BTL outdoor advertising project ${index + 1}`}
+            width={IMG_WIDTH}
+            height={IMG_HEIGHT}
             className="h-full w-full object-cover"
-            loading="lazy"
+            decoding="async"
           />
           <div className="absolute inset-0 bg-black/20 transition-colors group-hover:bg-transparent" />
         </div>
 
         {/* Back Face */}
         <div
-          className="absolute inset-0 h-full w-full overflow-hidden rounded-xl shadow-lg bg-asphalt flex flex-col items-center justify-center p-4 border border-acid/30"
+          className="absolute inset-0 h-full w-full overflow-hidden rounded-xl shadow-lg bg-asphalt flex flex-col items-center justify-center p-4 border border-brand-light/30"
           style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
         >
           <div className="text-center">
-            <p className="text-[8px] font-bold text-acid uppercase tracking-widest mb-1">View</p>
+            <p className="text-[8px] font-bold text-brand-light uppercase tracking-widest mb-1">View</p>
             <p className="text-xs font-medium text-chalk">Project</p>
           </div>
         </div>
@@ -68,27 +70,27 @@ function FlipCard({ src, index, target }) {
 const TOTAL_IMAGES = 20;
 
 const IMAGES = [
-  "/images/0d3ad44e-b7fb-474a-a07d-c8fe97caa76b.jpg",
-  "/images/14711103_1441295889218015_5106558965773196244_o.JPG",
-  "/images/159B5A79-2CFB-4D30-9F46-D086B53C83F8.JPG",
-  "/images/IMG_3058.JPG",
-  "/images/IMG_3240.JPG",
-  "/images/IMG_3651.jpg",
-  "/images/IMG_3670 2.JPG",
-  "/images/IMG_3684.JPG",
-  "/images/IMG_3948.JPG",
-  "/images/IMG_3966.JPG",
-  "/images/IMG_5262.JPG",
-  "/images/IMG_5892.JPG",
-  "/images/IMG_5964.JPG",
-  "/images/IMG_7520.jpg",
+  "/images/work/project-01.webp",
+  "/images/work/project-02.webp",
+  "/images/work/project-03.webp",
+  "/images/work/project-04.webp",
+  "/images/work/project-05.webp",
+  "/images/work/project-06.webp",
+  "/images/work/project-07.webp",
+  "/images/work/project-08.webp",
+  "/images/work/project-09.webp",
+  "/images/work/project-10.webp",
+  "/images/work/project-11.webp",
+  "/images/work/project-12.webp",
+  "/images/work/project-13.webp",
+  "/images/work/project-14.webp",
   // Repeat a selection to fill the 20-card circle
-  "/images/0d3ad44e-b7fb-474a-a07d-c8fe97caa76b.jpg",
-  "/images/IMG_3058.JPG",
-  "/images/IMG_3948.JPG",
-  "/images/IMG_5892.JPG",
-  "/images/159B5A79-2CFB-4D30-9F46-D086B53C83F8.JPG",
-  "/images/IMG_5964.JPG",
+  "/images/work/project-01.webp",
+  "/images/work/project-04.webp",
+  "/images/work/project-09.webp",
+  "/images/work/project-12.webp",
+  "/images/work/project-03.webp",
+  "/images/work/project-13.webp",
 ];
 
 const lerp = (start, end, t) => start * (1 - t) + end * t;
@@ -235,7 +237,7 @@ export default function ScrollMorphHero({ children }) {
                   : { opacity: 0 }
               }
               transition={{ duration: 1, delay: 0.2 }}
-              className="mt-4 text-xs font-bold tracking-[0.2em] text-acid uppercase font-body"
+              className="mt-4 text-xs font-bold tracking-[0.2em] text-brand-light uppercase font-body"
             >
               SCROLL TO EXPLORE
             </motion.p>

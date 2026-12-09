@@ -114,7 +114,7 @@ const CustomCursor = () => {
           transition: 'opacity 0.3s',
         }}
       >
-        <div className="w-full h-full rounded-full bg-acid" />
+        <div className="w-full h-full rounded-full bg-brand-light" />
       </div>
     </>
   );

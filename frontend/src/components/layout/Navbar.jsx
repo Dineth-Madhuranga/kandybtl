@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import gsap from 'gsap';
 import MagneticButton from '../ui/MagneticButton';
+import BrandLogo from '../ui/BrandLogo';
 import { NAV_LINKS, BRAND } from '../../data/siteContent';
 
 const Navbar = () => {
@@ -46,11 +47,7 @@ const Navbar = () => {
         <div className="section-padding flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="relative z-10" data-cursor="HOME">
-            <img
-              src="/images/logo.png"
-              alt="KandyBTL - Outdoor Advertising Kandy"
-              className="h-10 md:h-12 w-auto object-contain"
-            />
+            <BrandLogo size="md" />
           </Link>
 
           {/* Desktop Nav */}
@@ -66,7 +63,7 @@ const Navbar = () => {
                   to={link.path}
                   className={`text-meta uppercase tracking-[0.15em] font-body transition-colors duration-300 ${
                     location.pathname === link.path
-                      ? 'text-acid'
+                      ? 'text-brand-light'
                       : 'text-concrete hover:text-chalk'
                   }`}
                   data-cursor="NAVIGATE"
@@ -75,7 +72,7 @@ const Navbar = () => {
                   {location.pathname === link.path && (
                     <motion.div
                       layoutId="nav-indicator"
-                      className="absolute -bottom-2 left-0 w-full h-[2px] bg-acid"
+                      className="absolute -bottom-2 left-0 w-full h-[2px] bg-brand-light"
                       transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                     />
                   )}
@@ -89,7 +86,7 @@ const Navbar = () => {
             <MagneticButton strength={0.3}>
               <Link
                 to="/contact"
-                className="px-6 py-3 bg-acid text-vanta font-display font-semibold text-xs uppercase tracking-[0.15em] transition-all duration-300 hover:bg-chalk hover:text-vanta"
+                className="px-6 py-3 bg-brand text-chalk font-display font-semibold text-xs uppercase tracking-[0.15em] transition-all duration-300 hover:bg-chalk hover:text-vanta"
                 data-cursor="CONTACT"
               >
                 Work With Us
@@ -145,7 +142,7 @@ const Navbar = () => {
                   <Link
                     to={link.path}
                     className={`font-display font-semibold text-4xl md:text-5xl transition-colors duration-300 ${
-                      location.pathname === link.path ? 'text-acid' : 'text-chalk hover:text-acid'
+                      location.pathname === link.path ? 'text-brand-light' : 'text-chalk hover:text-brand-light'
                     }`}
                   >
                     {link.label}
@@ -161,7 +158,7 @@ const Navbar = () => {
               >
                 <Link
                   to="/contact"
-                  className="px-8 py-4 bg-acid text-vanta font-display font-semibold text-sm uppercase tracking-[0.15em]"
+                  className="px-8 py-4 bg-brand text-chalk font-display font-semibold text-sm uppercase tracking-[0.15em]"
                 >
                   Work With Us
                 </Link>

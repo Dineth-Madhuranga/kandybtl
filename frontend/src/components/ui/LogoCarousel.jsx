@@ -84,6 +84,7 @@ const LogoColumn = React.memo(({ logos, index, currentTime }) => {
             alt={currentLogo.name}
             className="max-h-[80%] max-w-[80%] object-contain brightness-0 invert opacity-60 transition-opacity duration-300 hover:opacity-100"
             loading="lazy"
+            decoding="async"
           />
         </motion.div>
       </AnimatePresence>

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import MagneticButton from '../ui/MagneticButton';
+import BrandLogo from '../ui/BrandLogo';
 import { BRAND, SERVICES, LOCATIONS, NAV_LINKS } from '../../data/siteContent';
 
 const Footer = () => {
@@ -11,11 +12,7 @@ const Footer = () => {
           {/* Column 1: Brand */}
           <div className="lg:col-span-1">
             <Link to="/" data-cursor="HOME" className="inline-block mb-6">
-              <img
-                src="/images/logo.png"
-                alt="KandyBTL - Outdoor Advertising Kandy"
-                className="h-10 w-auto object-contain"
-              />
+              <BrandLogo size="lg" />
             </Link>
             <p className="text-sm text-concrete leading-relaxed font-body mb-6 max-w-xs">
               {BRAND.description}
@@ -27,7 +24,7 @@ const Footer = () => {
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 border border-white/[0.08] flex items-center justify-center text-concrete hover:text-acid hover:border-acid/40 transition-all duration-300"
+                  className="w-10 h-10 border border-white/[0.08] flex items-center justify-center text-concrete hover:text-brand-light hover:border-brand-light/40 transition-all duration-300"
                   data-cursor={platform.toUpperCase()}
                 >
                   <span className="text-xs font-display font-medium uppercase">
@@ -40,7 +37,7 @@ const Footer = () => {
 
           {/* Column 2: Services */}
           <div>
-            <h4 className="text-meta uppercase tracking-[0.15em] text-acid font-display font-medium mb-6">
+            <h4 className="text-meta uppercase tracking-[0.15em] text-brand-light font-display font-medium mb-6">
               Our Services
             </h4>
             <ul className="space-y-3">
@@ -59,7 +56,7 @@ const Footer = () => {
 
           {/* Column 3: Locations */}
           <div>
-            <h4 className="text-meta uppercase tracking-[0.15em] text-acid font-display font-medium mb-6">
+            <h4 className="text-meta uppercase tracking-[0.15em] text-brand-light font-display font-medium mb-6">
               Our Locations
             </h4>
             <ul className="space-y-4">
@@ -74,7 +71,7 @@ const Footer = () => {
 
           {/* Column 4: Contact */}
           <div>
-            <h4 className="text-meta uppercase tracking-[0.15em] text-acid font-display font-medium mb-6">
+            <h4 className="text-meta uppercase tracking-[0.15em] text-brand-light font-display font-medium mb-6">
               Get In Touch
             </h4>
             <div className="space-y-4">
@@ -82,7 +79,7 @@ const Footer = () => {
                 <p className="text-xs text-concrete font-body mb-1">Phone</p>
                 <a
                   href={`tel:${BRAND.phone.replace(/\s/g, '')}`}
-                  className="text-sm text-chalk font-body hover:text-acid transition-colors duration-300"
+                  className="text-sm text-chalk font-body hover:text-brand-light transition-colors duration-300"
                 >
                   {BRAND.phone}
                 </a>
@@ -91,7 +88,7 @@ const Footer = () => {
                 <p className="text-xs text-concrete font-body mb-1">Email</p>
                 <a
                   href={`mailto:${BRAND.email.marketing}`}
-                  className="text-sm text-chalk font-body hover:text-acid transition-colors duration-300"
+                  className="text-sm text-chalk font-body hover:text-brand-light transition-colors duration-300"
                 >
                   {BRAND.email.marketing}
                 </a>
@@ -107,7 +104,7 @@ const Footer = () => {
               <MagneticButton strength={0.3}>
                 <Link
                   to="/contact"
-                  className="inline-block px-6 py-3 bg-acid text-vanta font-display font-semibold text-xs uppercase tracking-[0.15em] transition-all duration-300 hover:bg-chalk"
+                  className="inline-block px-6 py-3 bg-brand text-chalk font-display font-semibold text-xs uppercase tracking-[0.15em] transition-all duration-300 hover:bg-chalk hover:text-vanta"
                   data-cursor="CONTACT"
                 >
                   Work With Us
@@ -129,7 +126,7 @@ const Footer = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className="text-xs text-concrete/60 hover:text-acid transition-colors duration-300 font-body"
+                className="text-xs text-concrete/60 hover:text-brand-light transition-colors duration-300 font-body"
               >
                 {link.label}
               </Link>
