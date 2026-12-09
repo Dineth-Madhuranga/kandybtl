@@ -10,6 +10,29 @@ const About = () => {
   const sectionRef = useRef(null);
   const contentRef = useRef(null);
   const imageRef = useRef(null);
+  const videoRef = useRef(null);
+
+  // Brand reel: only download once the panel is near the viewport, pause when off-screen,
+  // and keep the still poster for visitors who prefer reduced motion.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (!video.getAttribute('src')) video.src = '/videos/about-reel.mp4';
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { rootMargin: '200px 0px' }
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -110,8 +133,21 @@ const About = () => {
         {/* Image / Visual */}
         <div ref={imageRef} className="opacity-0 relative">
           <div className="aspect-[4/5] bg-asphalt border border-white/[0.06] overflow-hidden relative">
-            {/* Placeholder visual — architectural pattern */}
-            <div className="absolute inset-0 bg-gradient-to-br from-brand-light/5 via-transparent to-brand-light/10" />
+            {/* Brand reel: Kandy BTL projects and services */}
+            <video
+              ref={videoRef}
+              poster="/videos/about-reel-poster.webp"
+              muted
+              loop
+              playsInline
+              preload="none"
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            {/* Darken the footage so the wordmark stays readable */}
+            <div className="absolute inset-0 bg-vanta/65" />
+            <div className="absolute inset-0 bg-gradient-to-t from-vanta/90 via-vanta/20 to-vanta/60" />
+            <div className="absolute inset-0 bg-gradient-to-br from-brand/20 via-transparent to-brand-light/10" />
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="text-center">
                 <div className="w-24 h-24 border border-brand-light/30 mx-auto mb-6 flex items-center justify-center">
@@ -119,13 +155,13 @@ const About = () => {
                     <div className="w-4 h-4 bg-brand-light" />
                   </div>
                 </div>
-                <p className="text-meta uppercase tracking-[0.2em] text-concrete/60 font-body">
+                <p className="text-meta uppercase tracking-[0.2em] text-chalk/70 font-body">
                   Est. 2014
                 </p>
                 <p className="font-display font-bold text-4xl text-chalk mt-2">
                   KANDY<span className="text-brand-light">BTL</span>
                 </p>
-                <p className="text-meta uppercase tracking-[0.15em] text-concrete/40 font-body mt-4">
+                <p className="text-meta uppercase tracking-[0.15em] text-chalk/60 font-body mt-4">
                   Driving Brand Visibility
                 </p>
               </div>

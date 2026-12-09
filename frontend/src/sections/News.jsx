@@ -33,11 +33,28 @@ const News = () => {
           <article key={item.id} ref={(el) => (cardsRef.current[i] = el)}
             className="group bg-asphalt border border-white/[0.06] overflow-hidden transition-all duration-500 hover:border-brand-light/30 opacity-0"
             data-cursor="READ">
-            <div className="h-48 relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-brand-light/10 via-asphalt to-vanta" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="font-display font-bold text-6xl text-white/[0.04]">{String(item.id).padStart(2, '0')}</span>
-              </div>
+            <div className="h-48 relative overflow-hidden bg-asphalt">
+              {item.image ? (
+                <>
+                  <img
+                    src={item.image}
+                    alt={item.imageAlt}
+                    width="500"
+                    height="250"
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-asphalt/40 via-transparent to-vanta/20" />
+                </>
+              ) : (
+                <>
+                  <div className="absolute inset-0 bg-gradient-to-br from-brand-light/10 via-asphalt to-vanta" />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="font-display font-bold text-6xl text-white/[0.04]">{String(item.id).padStart(2, '0')}</span>
+                  </div>
+                </>
+              )}
               <div className="absolute top-4 left-4">
                 <span className="px-3 py-1 bg-brand text-chalk font-display font-semibold text-[10px] uppercase tracking-[0.15em]">{item.tag}</span>
               </div>

@@ -12,6 +12,11 @@ export const BRAND = {
     general: 'talk@kandybtl.lk',
   },
   phone: '+94 711225777',
+  // WhatsApp: number in international format without "+" or spaces, plus a pre-filled greeting
+  whatsapp: {
+    number: '94711225777',
+    message: "Hi Kandy BTL, I'd like to know more about your outdoor advertising services.",
+  },
   hours: {
     weekday: 'Mon – Fri  9:00 — 17:00',
     weekend: 'Sat – Sun  10:00 — 14:00',
@@ -145,6 +150,8 @@ export const NEWS = [
     excerpt: 'Kandy BTL integrates smart city technology with advertising infrastructure, deploying solar-powered CCTV surveillance and energy-efficient LED systems across key urban locations.',
     date: '2025',
     tag: 'INNOVATION',
+    image: '/images/news/solar-cctv.webp',
+    imageAlt: 'Solar-powered CCTV pole with ESOFT signage installed by Kandy BTL in Kandy city',
   },
   {
     id: 2,
@@ -152,6 +159,8 @@ export const NEWS = [
     excerpt: 'Our latest smart bus shelter installations across Kandy city feature interactive digital displays and sustainable design elements, revolutionizing outdoor advertising in the region.',
     date: '2025',
     tag: 'CAMPAIGN',
+    image: '/images/news/bus-shelter-bcas.webp',
+    imageAlt: 'Illuminated BCAS Campus advertisement on a Kandy BTL bus shelter in Kandy',
   },
   {
     id: 3,
@@ -159,6 +168,8 @@ export const NEWS = [
     excerpt: 'A landmark achievement — over three thousand below-the-line advertising projects successfully delivered across the Central Province, solidifying our position as the region\'s most prolific agency.',
     date: '2025',
     tag: 'MILESTONE',
+    image: '/images/news/kandy-food-fest.webp',
+    imageAlt: 'Kandyan dancers and visitors at the Uber Eats entrance of Kandy Food Fest, a Kandy BTL activation',
   },
 ];
 
