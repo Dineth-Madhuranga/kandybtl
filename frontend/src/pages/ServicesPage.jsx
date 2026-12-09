@@ -22,7 +22,7 @@ const ServicesPage = () => {
     <main>
       <section ref={heroRef} className="min-h-[60vh] flex items-center section-padding pt-32">
         <div>
-          <p className="text-meta uppercase tracking-[0.25em] text-acid font-body mb-6">Our Services</p>
+          <p className="text-meta uppercase tracking-[0.25em] text-brand-light font-body mb-6">Our Services</p>
           <h1 ref={titleRef} className="font-display font-bold text-display-xl text-chalk clip-hidden max-w-4xl">
             Comprehensive Outdoor Solutions
           </h1>

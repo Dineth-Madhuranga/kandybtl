@@ -35,7 +35,7 @@ const Stats = () => {
   return (
     <section ref={sectionRef} className="section-padding py-20 md:py-28 relative">
       {/* Top accent line */}
-      <div className="w-full h-[1px] bg-acid/40 mb-16" />
+      <div className="w-full h-[1px] bg-brand-light/40 mb-16" />
 
       {/* Stats grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-8">
@@ -53,7 +53,7 @@ const Stats = () => {
       {/* Tagline */}
       <div ref={taglineRef} className="mt-16 text-center opacity-0">
         <p className="font-display font-semibold text-display-md text-chalk/80">
-          10 Years of <span className="text-acid">Undefeated Success</span>
+          10 Years of <span className="text-brand-light">Undefeated Success</span>
         </p>
         <p className="text-sm text-concrete font-body mt-4 max-w-lg mx-auto">
           In outdoor advertising across the Central Province of Sri Lanka
@@ -61,7 +61,7 @@ const Stats = () => {
       </div>
 
       {/* Bottom accent line */}
-      <div className="w-full h-[1px] bg-acid/40 mt-16" />
+      <div className="w-full h-[1px] bg-brand-light/40 mt-16" />
     </section>
   );
 };

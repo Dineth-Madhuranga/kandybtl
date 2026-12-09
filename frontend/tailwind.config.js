@@ -9,7 +9,10 @@ export default {
       colors: {
         vanta: '#0A0A0C',
         asphalt: '#16161A',
-        acid: '#CCFF00',
+        brand: {
+          DEFAULT: '#193D99', // logo royal blue: solid buttons, fills
+          light: '#9DBCD6',   // logo light blue: accent text, borders, lines
+        },
         chalk: '#F3F3F3',
         concrete: '#8A8A93',
       },

@@ -58,7 +58,7 @@ export const SERVICES = [
     description: 'Large-format outdoor advertising strategically positioned across high-traffic corridors in Kandy. Our hoarding network covers arterial roads, commercial zones, and key transit points for maximum eyeball capture.',
     features: ['Strategic placement', 'High-traffic corridors', 'Day & night visibility', 'Weather-resistant structures'],
     icon: '⬛',
-    video: '/videos/Billboard_beside_busy_road_1080p_202607041441.mp4',
+    video: '/videos/hoardings.mp4',
   },
   {
     id: 'bus-shelters',
@@ -67,7 +67,7 @@ export const SERVICES = [
     description: 'Interactive digital displays and sustainable design elements at bus shelters across Kandy city. Our smart installations combine advertising with urban utility, featuring solar-powered CCTV and LED systems.',
     features: ['Digital displays', 'Solar-powered systems', 'High dwell time', 'Urban integration'],
     icon: '🚏',
-    video: '/videos/Bus_shelter_with_commuters_at_202607041441.mp4',
+    video: '/videos/bus-shelters.mp4',
   },
   {
     id: 'roundabout',
@@ -76,7 +76,7 @@ export const SERVICES = [
     description: 'High-visibility branding installations at major traffic roundabouts throughout Kandy District. These 360° exposure points guarantee repeated brand impressions from all directional approaches.',
     features: ['360° visibility', 'Repeated impressions', 'Traffic convergence points', 'Landmark positioning'],
     icon: '🔄',
-    video: '/videos/Drone_shot_traffic_roundabout_Sr…_202607041442.mp4',
+    video: '/videos/roundabout.mp4',
   },
   {
     id: 'activations',
@@ -85,7 +85,7 @@ export const SERVICES = [
     description: 'On-ground engagement campaigns including street promotions, mall events, exhibitions, and direct customer interaction programs designed to build lasting brand connections.',
     features: ['Street promotions', 'Mall activations', 'Exhibition stalls', 'Direct engagement'],
     icon: '⚡',
-    video: '/videos/Brand_activation_event_in_mall_202607041442.mp4',
+    video: '/videos/activations.mp4',
   },
   {
     id: 'guerrilla',
@@ -94,7 +94,7 @@ export const SERVICES = [
     description: 'Unconventional, high-impact marketing tactics that break through the noise. Our guerrilla campaigns leverage surprise, creativity, and strategic placement to generate organic buzz and viral reach.',
     features: ['Unconventional tactics', 'High-impact visuals', 'Viral potential', 'Cost-effective reach'],
     icon: '🎯',
-    video: '/videos/Guerrilla_marketing_installation…_1080p_202607041444.mp4',
+    video: '/videos/guerrilla.mp4',
   },
   {
     id: 'events',
@@ -103,7 +103,7 @@ export const SERVICES = [
     description: 'Specialized event-based marketing and sports sponsorship activations. From stadium branding to entertainment venue partnerships, we put your brand at the heart of live experiences.',
     features: ['Stadium branding', 'Event sponsorships', 'Live activations', 'Audience engagement'],
     icon: '🏟️',
-    video: '/videos/Crowd_cheering_at_sports_stadium_202607041444.mp4',
+    video: '/videos/events.mp4',
   },
 ];
 

@@ -13,9 +13,9 @@ const PageTransition = ({ children }) => {
         exit={{ opacity: 0 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
       >
-        {/* Acid sweep overlay */}
+        {/* Brand sweep overlay */}
         <motion.div
-          className="fixed inset-0 z-[9999] bg-acid pointer-events-none"
+          className="fixed inset-0 z-[9999] bg-brand pointer-events-none"
           initial={{ scaleY: 1, transformOrigin: 'bottom' }}
           animate={{ scaleY: 0, transformOrigin: 'top' }}
           exit={{ scaleY: 1, transformOrigin: 'bottom' }}

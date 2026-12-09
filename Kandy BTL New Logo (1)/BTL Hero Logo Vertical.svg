@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 547.45 706.38">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #9dbcd6;
+      }
+
+      .cls-2 {
+        font-size: 48.9px;
+        letter-spacing: .8em;
+      }
+
+      .cls-2, .cls-3 {
+        font-family: Ebrima, Ebrima;
+      }
+
+      .cls-4 {
+        fill: #193d99;
+      }
+
+      .cls-3 {
+        font-size: 100.44px;
+        letter-spacing: .4em;
+      }
+
+      .cls-5 {
+        fill: none;
+        stroke: #193d99;
+        stroke-miterlimit: 10;
+        stroke-width: 5.21px;
+      }
+    </style>
+  </defs>
+  <text class="cls-3" transform="translate(31.31 586.81)"><tspan x="0" y="0">KANDY</tspan></text>
+  <text class="cls-2" transform="translate(196.28 690.77)"><tspan x="0" y="0">BTL</tspan></text>
+  <line class="cls-5" y1="621.86" x2="547.45" y2="621.86"/>
+  <g>
+    <path class="cls-1" d="M80.02,418.85V0h299.34c80.06,0,118.43,98.3,59.55,152.54L127.31,439.59C109.25,456.23,80.02,443.42,80.02,418.85Z"/>
+    <path class="cls-4" d="M80.02,447.1h299.34c80.06,0,118.43-98.3,59.55-152.54,0,0-347.99-285.58-358.89-294.56C80.05,15.88,80.02,447.1,80.02,447.1Z"/>
+  </g>
+</svg>

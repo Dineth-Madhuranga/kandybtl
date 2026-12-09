@@ -48,7 +48,7 @@ const Locations = () => {
           <div
             key={loc.name}
             ref={(el) => (cardsRef.current[i] = el)}
-            className="group bg-asphalt border border-white/[0.06] p-8 md:p-10 relative overflow-hidden transition-all duration-500 hover:border-acid/30 opacity-0"
+            className="group bg-asphalt border border-white/[0.06] p-8 md:p-10 relative overflow-hidden transition-all duration-500 hover:border-brand-light/30 opacity-0"
             data-cursor="VIEW SITE"
           >
             {/* Background number */}
@@ -57,14 +57,14 @@ const Locations = () => {
             </span>
 
             {/* Subtitle badge */}
-            <div className="inline-block px-3 py-1 border border-acid/30 mb-6">
-              <span className="text-meta uppercase tracking-[0.15em] text-acid font-body text-[10px]">
+            <div className="inline-block px-3 py-1 border border-brand-light/30 mb-6">
+              <span className="text-meta uppercase tracking-[0.15em] text-brand-light font-body text-[10px]">
                 {loc.subtitle}
               </span>
             </div>
 
             {/* Name */}
-            <h3 className="font-display font-semibold text-2xl md:text-3xl text-chalk mb-3 transition-colors duration-300 group-hover:text-acid">
+            <h3 className="font-display font-semibold text-2xl md:text-3xl text-chalk mb-3 transition-colors duration-300 group-hover:text-brand-light">
               {loc.name}
             </h3>
 
@@ -80,7 +80,7 @@ const Locations = () => {
             </p>
 
             {/* Bottom accent */}
-            <div className="absolute bottom-0 left-0 w-0 h-[2px] bg-acid transition-all duration-700 group-hover:w-full" />
+            <div className="absolute bottom-0 left-0 w-0 h-[2px] bg-brand-light transition-all duration-700 group-hover:w-full" />
           </div>
         ))}
       </div>
