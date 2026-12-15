@@ -1,13 +1,22 @@
 import { useRef, useEffect, useState } from 'react';
 import gsap from 'gsap';
 import MagneticButton from '../components/ui/MagneticButton';
+import Turnstile from '../components/ui/Turnstile';
 import { BRAND, LOCATIONS } from '../data/siteContent';
+
+// Cloudflare Turnstile site key (public). Set VITE_TURNSTILE_SITE_KEY in .env and in Vercel.
+const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY;
 
 const ContactPage = () => {
   const heroRef = useRef(null);
   const titleRef = useRef(null);
   const formRef = useRef(null);
   const [formData, setFormData] = useState({ name: '', email: '', company: '', message: '' });
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  const [errorMessage, setErrorMessage] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState(null);
+  const turnstileRef = useRef(null);
+  const waitingForCheck = Boolean(TURNSTILE_SITE_KEY) && !turnstileToken;
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -23,13 +32,42 @@ const ContactPage = () => {
     return () => ctx.revert();
   }, []);
 
-  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+    if (status === 'sent' || status === 'error') setStatus('idle');
+  };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Future: POST to backend API
-    alert('Thank you for your inquiry. We will get back to you shortly!');
-    setFormData({ name: '', email: '', company: '', message: '' });
+    if (status === 'sending' || waitingForCheck) return;
+
+    setStatus('sending');
+    setErrorMessage('');
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          ...formData,
+          botcheck: e.target.elements.botcheck?.checked || false,
+          turnstileToken,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) {
+        // Show validation problems (400) to the visitor; keep server faults generic
+        if (res.status === 400 && data.message) setErrorMessage(data.message);
+        throw new Error(data.message || `Request failed (${res.status})`);
+      }
+      setStatus('sent');
+      setFormData({ name: '', email: '', company: '', message: '' });
+    } catch (err) {
+      console.error('Contact form submission failed:', err);
+      setStatus('error');
+    } finally {
+      // Turnstile tokens are single-use: get a fresh one for the next submission
+      turnstileRef.current?.reset();
+    }
   };
 
   const inputClass = "w-full bg-transparent border border-white/[0.08] px-5 py-4 text-chalk font-body text-sm focus:outline-none focus:border-brand-light/60 transition-colors duration-300 placeholder:text-concrete/40";
@@ -55,11 +93,26 @@ const ContactPage = () => {
               <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="Email Address" className={inputClass} required />
               <input type="text" name="company" value={formData.company} onChange={handleChange} placeholder="Company (Optional)" className={inputClass} />
               <textarea name="message" value={formData.message} onChange={handleChange} placeholder="Tell us about your project..." rows={6} className={`${inputClass} resize-none`} required />
+              <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" aria-hidden="true" />
+              {TURNSTILE_SITE_KEY && (
+                <Turnstile ref={turnstileRef} siteKey={TURNSTILE_SITE_KEY} onToken={setTurnstileToken} action="contact" />
+              )}
               <MagneticButton strength={0.3}>
-                <button type="submit" className="px-10 py-5 bg-brand text-chalk font-display font-bold text-sm uppercase tracking-[0.1em] transition-all duration-300 hover:bg-chalk hover:text-vanta" data-cursor="SEND">
-                  Send Message
+                <button type="submit" disabled={status === 'sending' || waitingForCheck} title={waitingForCheck ? 'Please complete the security check' : undefined} className="px-10 py-5 bg-brand text-chalk font-display font-bold text-sm uppercase tracking-[0.1em] transition-all duration-300 hover:bg-chalk hover:text-vanta disabled:opacity-60 disabled:cursor-not-allowed" data-cursor="SEND">
+                  {status === 'sending' ? 'Sending…' : 'Send Message'}
                 </button>
               </MagneticButton>
+              <div aria-live="polite">
+                {status === 'sent' && (
+                  <p className="text-sm font-body text-brand-light">Thank you — your message has been sent. We've emailed you a confirmation and will get back to you shortly.</p>
+                )}
+                {status === 'error' && (
+                  <p className="text-sm font-body text-red-400">
+                    {errorMessage || "Sorry, your message couldn't be sent."} Please try again, or email us at{' '}
+                    <a href={`mailto:${BRAND.email.general}`} className="underline hover:text-chalk">{BRAND.email.general}</a>.
+                  </p>
+                )}
+              </div>
             </form>
           </div>
 
